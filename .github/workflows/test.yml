@@ -1,0 +1,28 @@
+name: Platform test
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies (same as start.bat)
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install chromium
+      - name: Syntax check
+        run: python -m py_compile wanzworker.py
+      - name: Demo run
+        run: python wanzworker.py --demo --max-tasks 3
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t wanzworker:1.0.0 .
+      - name: Demo run in container
+        run: docker run --rm wanzworker:1.0.0 python wanzworker.py --demo --max-tasks 3
