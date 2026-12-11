@@ -1,0 +1,10 @@
+{
+  "api_key": "prsa_PUT_YOUR_KEY_HERE",
+  "accounts": ["your_instagram_username"],
+  "do_follows": true,
+  "do_likes": true,
+  "action_delay_seconds": 15,
+  "checkpoint_pause_minutes": 60,
+  "headless": false,
+  "profile_dir": "profiles"
+}
